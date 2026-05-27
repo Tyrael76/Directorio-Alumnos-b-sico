@@ -1,0 +1,286 @@
+.oculto {
+  display: none;
+}
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* ==========================================
+   VARIABLES Y RESET
+========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+body {
+  /* Fondo Dark Mode Profundo con Orbes de Luz Neón */
+  background-color: #050505;
+  background-image:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(79, 70, 229, 0.15),
+      transparent 25%
+    ),
+    radial-gradient(circle at 85% 30%, rgba(6, 182, 212, 0.15), transparent 25%);
+  background-attachment: fixed;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 50px 20px;
+}
+
+/* ==========================================
+   TIPOGRAFÍA Y ENCABEZADOS
+========================================== */
+h1 {
+  /* Texto con gradiente metálico */
+  background: linear-gradient(to right, #ffffff, #94a3b8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  text-align: center;
+}
+
+h2,
+h3 {
+  color: #f8fafc;
+  font-size: 1.4rem;
+  margin-bottom: 25px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* ==========================================
+   CRISTAL OSCURO (Glassmorphism Base)
+========================================== */
+.glass-panel {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  border-radius: 16px;
+}
+
+/* ==========================================
+   MENÚ DE NAVEGACIÓN
+========================================== */
+nav {
+  @extend .glass-panel;
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+
+  display: flex;
+  gap: 15px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 15px 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* ==========================================
+   BOTONES CYBER-PREMIUM
+========================================== */
+button {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+  text-transform: uppercase;
+}
+
+button:hover {
+  background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 25px rgba(139, 92, 246, 0.5),
+    inset 0 0 10px rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+button:active {
+  transform: translateY(1px);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.3);
+}
+
+/* Botón fantasma para Mostrar/Ocultar Tabla */
+button[onclick="alternarTabla(); mostrarTodo();"] {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+  color: #cbd5e1;
+}
+
+button[onclick="alternarTabla(); mostrarTodo();"]:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* ==========================================
+   INPUTS ESTILO TERMINAL
+========================================== */
+input {
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 18px;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  color: #f8fafc;
+  transition: all 0.3s ease;
+}
+
+input:focus {
+  outline: none;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-color: #60a5fa;
+  box-shadow:
+    0 0 0 4px rgba(59, 130, 246, 0.15),
+    inset 0 0 8px rgba(59, 130, 246, 0.2);
+}
+
+input::placeholder {
+  color: #475569;
+}
+
+/* ==========================================
+   MÓDULOS Y FORMULARIOS FLOTANTES
+========================================== */
+.modulo,
+.panel-formularios {
+  background: rgba(15, 23, 42, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 40px;
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 25px;
+  animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   TABLA DE ALTA DENSIDAD
+========================================== */
+#contenedor-tabla {
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  width: 100%;
+  max-width: 900px;
+  overflow: hidden;
+  margin-top: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 18px 24px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+th {
+  background-color: rgba(0, 0, 0, 0.4);
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+}
+
+tr {
+  transition: all 0.2s ease;
+}
+
+tr:hover {
+  background-color: rgba(59, 130, 246, 0.05);
+  /* Efecto de borde iluminado al pasar el mouse */
+  box-shadow: inset 3px 0 0 #60a5fa;
+}
+
+td {
+  color: #e2e8f0;
+  font-weight: 400;
+}
+
+/* ==========================================
+   RESULTADO DE BÚSQUEDA CYBER
+========================================== */
+#resultado-busqueda {
+  margin-top: 25px;
+}
+
+#resultado-busqueda div {
+  background: rgba(6, 182, 212, 0.05) !important;
+  border: 1px solid rgba(6, 182, 212, 0.2) !important;
+  border-left: 4px solid #06b6d4 !important;
+  padding: 20px !important;
+  border-radius: 8px;
+  color: #67e8f9;
+  line-height: 1.8;
+  font-size: 0.95rem;
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.1);
+  text-shadow: 0 0 10px rgba(6, 182, 212, 0.2);
+}
+
+/* ==========================================
+   UTILIDADES
+========================================== */
+hr {
+  display: none;
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #94a3b8;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* Animación de entrada premium */
+@keyframes scaleUp {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
